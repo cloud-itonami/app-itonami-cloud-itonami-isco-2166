@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2166
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.graphicdesignstudioisco2166.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2166")
+  (:iri-base "https://itonami.cloud/ns/graphic-design-studio-isco-2166#")
+
+  (class :graphic-design-studio-isco-2166/DesignProject
+    (:extends [:kotoba/Resource])
+    (:implements [:graphic-design-studio-isco-2166/DomainGovernedArtifact])
+    (:primary-key :graphic-design-studio-isco-2166/entityId)
+    (:required [:graphic-design-studio-isco-2166/entityId :graphic-design-studio-isco-2166/projectName :graphic-design-studio-isco-2166/projectStatus :graphic-design-studio-isco-2166/budgetAmount :graphic-design-studio-isco-2166/deadline :graphic-design-studio-isco-2166/isActive])
+    (:invariant "No robot work order with riskLevel 'high' or 'safety-critical' may execute without a governorDecision of 'approved' or 'escalated'.")
+    (:meaning "Independent governance layer that gates robot actions by risk level"))
+
+  (class :graphic-design-studio-isco-2166/PrintProofJob
+    (:extends [:kotoba/Resource])
+    (:implements [:graphic-design-studio-isco-2166/DomainGovernedArtifact])
+    (:primary-key :graphic-design-studio-isco-2166/entityId)
+    (:required [:graphic-design-studio-isco-2166/entityId :graphic-design-studio-isco-2166/proofId :graphic-design-studio-isco-2166/materialType :graphic-design-studio-isco-2166/colorProfile :graphic-design-studio-isco-2166/scanQualityScore :graphic-design-studio-isco-2166/dispatchedAt])
+    (:invariant "Every RobotWorkOrder must originate from an ActorProposal; the governor never dispatches hardware directly.")
+    (:meaning "The actor that proposes physical actions to the governor before dispatch"))
+
+  (class :graphic-design-studio-isco-2166/LicenseRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:graphic-design-studio-isco-2166/DomainGovernedArtifact])
+    (:primary-key :graphic-design-studio-isco-2166/entityId)
+    (:required [:graphic-design-studio-isco-2166/entityId :graphic-design-studio-isco-2166/licenseId :graphic-design-studio-isco-2166/assetSource :graphic-design-studio-isco-2166/licenseTier :graphic-design-studio-isco-2166/isVerified :graphic-design-studio-isco-2166/expiresAt])
+    (:invariant "A PrintProofJob cannot be dispatched if any associated LicenseRecord has isVerified = false.")
+    (:meaning "Pre-dispatch check ensuring all assets used in a proof job are properly licensed"))
+
+  (class :graphic-design-studio-isco-2166/RobotWorkOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:graphic-design-studio-isco-2166/DomainGovernedArtifact])
+    (:primary-key :graphic-design-studio-isco-2166/entityId)
+    (:required [:graphic-design-studio-isco-2166/entityId :graphic-design-studio-isco-2166/workOrderId :graphic-design-studio-isco-2166/governorDecision :graphic-design-studio-isco-2166/riskLevel :graphic-design-studio-isco-2166/executionStatus :graphic-design-studio-isco-2166/startedAt])
+    (:invariant "A completed PrintProofJob must have a scanQualityScore within the acceptable range (0.0 to 1.0).")
+    (:meaning "Physical measurement of print quality via robot scanning after proof completion"))
+
+  (class :graphic-design-studio-isco-2166/BrandGuideline
+    (:extends [:kotoba/Resource])
+    (:implements [:graphic-design-studio-isco-2166/DomainGovernedArtifact])
+    (:primary-key :graphic-design-studio-isco-2166/entityId)
+    (:required [:graphic-design-studio-isco-2166/entityId :graphic-design-studio-isco-2166/guidelineId :graphic-design-studio-isco-2166/brandName :graphic-design-studio-isco-2166/colorPalette :graphic-design-studio-isco-2166/typographySet :graphic-design-studio-isco-2166/overrideAllowed])
+    (:invariant "All DesignProject, LicenseRecord, and BrandGuideline data must be stored within this ontology, not in external managed services.")
+    (:meaning "Ensures the studio retains its own project and licensing records rather than relying on closed SaaS"))
+
+  (class :graphic-design-studio-isco-2166/StudioOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:graphic-design-studio-isco-2166/DomainGovernedArtifact])
+    (:primary-key :graphic-design-studio-isco-2166/entityId)
+    (:required [:graphic-design-studio-isco-2166/entityId :graphic-design-studio-isco-2166/operatorId :graphic-design-studio-isco-2166/displayName :graphic-design-studio-isco-2166/clearanceLevel :graphic-design-studio-isco-2166/lastActiveAt :graphic-design-studio-isco-2166/isAvailable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A human operator who reviews governor escalations and authorizes safety-critical actions."))
+
+  (relation :graphic-design-studio-isco-2166/projectContainsProofJob
+    (:from :graphic-design-studio-isco-2166/DesignProject)
+    (:to :graphic-design-studio-isco-2166/PrintProofJob)
+    (:foreign-key :graphic-design-studio-isco-2166/entityId))
+
+  (relation :graphic-design-studio-isco-2166/proofJobRequiresLicense
+    (:from :graphic-design-studio-isco-2166/PrintProofJob)
+    (:to :graphic-design-studio-isco-2166/LicenseRecord)
+    (:foreign-key :graphic-design-studio-isco-2166/entityId))
+
+  (relation :graphic-design-studio-isco-2166/projectUsesBrandGuideline
+    (:from :graphic-design-studio-isco-2166/DesignProject)
+    (:to :graphic-design-studio-isco-2166/BrandGuideline)
+    (:foreign-key :graphic-design-studio-isco-2166/entityId))
+
+  (relation :graphic-design-studio-isco-2166/robotWorkOrderExecutedByOperator
+    (:from :graphic-design-studio-isco-2166/RobotWorkOrder)
+    (:to :graphic-design-studio-isco-2166/StudioOperator)
+    (:foreign-key :graphic-design-studio-isco-2166/entityId))
+
+  (relation :graphic-design-studio-isco-2166/brandGuidelineConstrainsProofJob
+    (:from :graphic-design-studio-isco-2166/BrandGuideline)
+    (:to :graphic-design-studio-isco-2166/PrintProofJob)
+    (:foreign-key :graphic-design-studio-isco-2166/entityId))
+
+  (action :graphic-design-studio-isco-2166/dispatch-proof-job
+    (:target :graphic-design-studio-isco-2166/PrintProofJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatches a print proof job to the print-proofing robot after governor approval."))
+
+  (action :graphic-design-studio-isco-2166/verify-license
+    (:target :graphic-design-studio-isco-2166/LicenseRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a license record as verified after confirming validity and scope."))
+
+  (action :graphic-design-studio-isco-2166/escalate-to-operator
+    (:target :graphic-design-studio-isco-2166/RobotWorkOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates a high or safety-critical robot work order to a human operator for review."))
+
+  (action :graphic-design-studio-isco-2166/approve-brand-override
+    (:target :graphic-design-studio-isco-2166/BrandGuideline)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Grants a governor-approved override for a brand guideline constraint."))
+
+  (action :graphic-design-studio-isco-2166/complete-design-project
+    (:target :graphic-design-studio-isco-2166/DesignProject)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a design project to delivered status and archives associated records."))
+
+)

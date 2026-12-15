@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-216-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2166",
+  "ontologySha256": "5d166a07d4be2afc6efa80d6491a178ff5e601eee96fe3098c99c3b614359b6c",
+  "ontologyMetadataSha256": "1e40b584c0466df7bc472b53c3fdfc80dd29d010a3bd3f59db841bb94a5ec35f",
+  "sdkTreeSha256": "c5579438da033d2af996f2829f6b36e108d6f81c7e1f49f6bf9e01de96b54c65",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "49d5251c75a4ca00fc5f6971909943daad6e77708dae63c1783ea53c74b2f94b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "44d8a17da7b3f4510ea6ef784b72a05b008b7b7f81543d078cdec5c673d7d1a1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c60bb66f20c0887c7cedd9b6b5ee5713ada3eebb577c8100a6a5d0a7192abf9d"
+    },
+    {
+      "path": "sdk/ontology/actions/approveBrandOverride.ts",
+      "sha256": "5a5ab0f21c60f2b772283bede76e169bc32b38afcb92829e019c897fb62d5944"
+    },
+    {
+      "path": "sdk/ontology/actions/completeDesignProject.ts",
+      "sha256": "403350115281f52f4ecdf1634ebf14312da7e70c709610981685a939efefb475"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchProofJob.ts",
+      "sha256": "27155d29975cacb6bbf1512d0c26233bcf4cc597a55fd6cf111d5be0965e574a"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateToOperator.ts",
+      "sha256": "6453264c7ee8bdcaf7bfad2274aae2f8d61b18909b1a4e8f29ff8ab9b4f120ba"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyLicense.ts",
+      "sha256": "babd51c77a5b90a1b913c8eae3cfeb2899541bf19ab051bf464996bc319e8c2d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "834037e1f750741e772e23fb51cb2e095276df067b8277cefe73702231b8e4a5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a1fdb6fa9fa87559616e668829b7e9157978bc95e356928e82967ccae69b3b55"
+    },
+    {
+      "path": "sdk/ontology/objects/BrandGuideline.ts",
+      "sha256": "a78065b23e0c2106982eff018a804a279d932eeb56efa79dc3c7235e31e67a5b"
+    },
+    {
+      "path": "sdk/ontology/objects/DesignProject.ts",
+      "sha256": "7921161a1ed5ea6acc39823fe8764f6268ce99ae8da28bd10142c66ee4e8a4b4"
+    },
+    {
+      "path": "sdk/ontology/objects/LicenseRecord.ts",
+      "sha256": "3c134efe679f03bdb4d5a14ebe24ad052a655aac25528f5775d16a6bb557c454"
+    },
+    {
+      "path": "sdk/ontology/objects/PrintProofJob.ts",
+      "sha256": "2a4880282d81955bebe95d3ab23e8e7dd9c92bbe3d48961739ed8cbb5af1ecb7"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotWorkOrder.ts",
+      "sha256": "34713471b495b339657e9d96b1b1e6bcdfd0c7e4ce74af0e46b7e85c6ef88bd9"
+    },
+    {
+      "path": "sdk/ontology/objects/StudioOperator.ts",
+      "sha256": "c6b551c9eed593d95ff5b41bb161e1cce09b099a8e1a075813abebb553cbfe40"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
