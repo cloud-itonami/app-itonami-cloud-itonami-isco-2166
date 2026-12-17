@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-2166" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-216-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.graphicdesignstudioisco2166" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco2166" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco2166" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Graphic Design Studio Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for an independent graphic and multimedia design studio (ISCO-08 2166) where a print-proofing robot executes physical work under a governor-gated actor, with project, licensing, and print-qua" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/graphic-design-studio-isco-2166-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-2166 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-2166: cloud-itonami-isco-2166" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco2166ToRepositoryAnchor",
+    "fromObject": "Isco2166SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco2166ToCanonicalParent",
+    "fromObject": "Isco2166SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-2166-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "DesignProject": "entityId",
-  "PrintProofJob": "entityId",
-  "LicenseRecord": "entityId",
-  "RobotWorkOrder": "entityId",
-  "BrandGuideline": "entityId",
-  "StudioOperator": "entityId"
+  "Isco2166SchemeEntry": "schemeEntryId",
+  "Isco2166ConceptNode": "conceptNodeId",
+  "Isco2166CrosswalkEdge": "crosswalkEdgeId",
+  "Isco2166Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "dispatch-proof-job": {
-    "objectType": "PrintProofJob",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco2166SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "verify-license": {
-    "objectType": "LicenseRecord",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco2166ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "escalate-to-operator": {
-    "objectType": "RobotWorkOrder",
-    "primaryKey": "entityId"
-  },
-  "approve-brand-override": {
-    "objectType": "BrandGuideline",
-    "primaryKey": "entityId"
-  },
-  "complete-design-project": {
-    "objectType": "DesignProject",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco2166CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

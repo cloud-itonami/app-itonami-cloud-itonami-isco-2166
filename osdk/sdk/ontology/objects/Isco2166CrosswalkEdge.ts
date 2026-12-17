@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DesignProject } from './DesignProject.js';
-import type { PrintProofJob } from './PrintProofJob.js';
+import type { Isco2166ConceptNode } from './Isco2166ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BrandGuideline {
+export namespace Isco2166CrosswalkEdge {
   export type PropertyKeys =
-    | 'brandName'
-    | 'colorPalette'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'guidelineId'
-    | 'overrideAllowed'
-    | 'typographySet'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly appliedProject: $SingleLinkAccessor<DesignProject>;
-    readonly constrainedProofJobs: PrintProofJob.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2166ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BrandName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly brandName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ColorPalette'
+     *   display name: 'ConceptNodeId'
      */
-    readonly colorPalette: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace BrandGuideline {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace BrandGuideline {
     /**
      *   property status: active
      *
-     *   display name: 'GuidelineId'
+     *   display name: 'MappingRelation'
      */
-    readonly guidelineId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OverrideAllowed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly overrideAllowed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TypographySet'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly typographySet: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace BrandGuideline {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BrandGuideline, BrandGuideline.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2166CrosswalkEdge, Isco2166CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BrandGuideline.Props = keyof BrandGuideline.Props,
-  > = $Osdk.Instance<BrandGuideline, OPTIONS, K>;
+    K extends keyof Isco2166CrosswalkEdge.Props = keyof Isco2166CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2166CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BrandGuideline.Props = keyof BrandGuideline.Props,
+    K extends keyof Isco2166CrosswalkEdge.Props = keyof Isco2166CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BrandGuideline extends $ObjectTypeDefinition {
+export interface Isco2166CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BrandGuideline';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2166CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BrandGuideline.ObjectSet;
-    props: BrandGuideline.Props;
-    linksType: BrandGuideline.Links;
-    strictProps: BrandGuideline.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BrandGuideline';
-    description: 'A brand guideline document or set of constraints associated with a project.';
-    displayName: 'Brand Guideline';
+    objectSet: Isco2166CrosswalkEdge.ObjectSet;
+    props: Isco2166CrosswalkEdge.Props;
+    linksType: Isco2166CrosswalkEdge.Links;
+    strictProps: Isco2166CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2166CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2166 concepts to external registries.';
+    displayName: 'ISCO-2166 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface BrandGuideline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appliedProject: $ObjectMetadata.Link<DesignProject, false>;
-      constrainedProofJobs: $ObjectMetadata.Link<PrintProofJob, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco2166ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BrandName'
+       *   display name: 'CanonicalTargetId'
        */
-      brandName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ColorPalette'
+       *   display name: 'ConceptNodeId'
        */
-      colorPalette: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +193,15 @@ export interface BrandGuideline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface BrandGuideline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GuidelineId'
+       *   display name: 'MappingRelation'
        */
-      guidelineId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OverrideAllowed'
+       *   display name: 'OntologyVerificationState'
        */
-      overrideAllowed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TypographySet'
+       *   display name: 'RepositoryAnchorId'
        */
-      typographySet: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface BrandGuideline extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BrandGuideline';
+    rid: 'ri.Isco2166CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BrandGuideline = {
+export const Isco2166CrosswalkEdge = {
   type: 'object',
-  apiName: 'BrandGuideline',
+  apiName: 'Isco2166CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BrandGuideline',
+    rid: 'ri.Isco2166CrosswalkEdge',
   },
-} satisfies BrandGuideline & { internalDoNotUseMetadata: { rid: string } } as BrandGuideline;
+} satisfies Isco2166CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2166CrosswalkEdge;

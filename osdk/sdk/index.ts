@@ -1,22 +1,16 @@
-export {
-  approveBrandOverride,
-  completeDesignProject,
-  dispatchProofJob,
-  escalateToOperator,
-  verifyLicense,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  BrandGuideline,
-  DesignProject,
-  LicenseRecord,
-  PrintProofJob,
-  RobotWorkOrder,
-  StudioOperator,
+  RepositoryAnchor,
+  Isco2166ConceptNode,
+  Isco2166CrosswalkEdge,
+  Isco2166Receipt,
+  Isco2166SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
