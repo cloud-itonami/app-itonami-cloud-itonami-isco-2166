@@ -1,6 +1,6 @@
-export { BrandGuideline } from './objects/BrandGuideline.js';
-export { DesignProject } from './objects/DesignProject.js';
-export { LicenseRecord } from './objects/LicenseRecord.js';
-export { PrintProofJob } from './objects/PrintProofJob.js';
-export { RobotWorkOrder } from './objects/RobotWorkOrder.js';
-export { StudioOperator } from './objects/StudioOperator.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2166ConceptNode } from './objects/Isco2166ConceptNode.js';
+export { Isco2166CrosswalkEdge } from './objects/Isco2166CrosswalkEdge.js';
+export { Isco2166Receipt } from './objects/Isco2166Receipt.js';
+export { Isco2166SchemeEntry } from './objects/Isco2166SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
